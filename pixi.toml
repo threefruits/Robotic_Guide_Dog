@@ -1,0 +1,49 @@
+[workspace]
+name = "leash-guide-2d"
+version = "0.1.0"
+channels = ["conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-arm64", "osx-64"]
+
+[dependencies]
+cmake = "3.31.*"
+ninja = ">=1.11,<2"
+git = ">=2.40,<3"
+curl = ">=8,<9"
+
+[target.linux.dependencies]
+c-compiler = ">=1.7,<2"
+cxx-compiler = ">=1.7,<2"
+
+[pypi-dependencies]
+casadi = "==3.7.2"
+scipy = ">=1.12,<2"
+cython = ">=3,<4"
+deprecated = ">=1.2,<2"
+
+[tasks]
+setup = "bash scripts/bootstrap.sh --configure"
+build = { cmd = "cmake --build build/pixi --parallel 4", depends-on = ["setup"] }
+demo = { cmd = "./build/pixi/guide", depends-on = ["build"] }
+test = { cmd = "ctest --test-dir build/pixi --output-on-failure", depends-on = ["build"] }
+
+# Solver generation and replay share the Python plotting dependencies.
+[feature.plots.dependencies]
+python = "3.12.*"
+
+[feature.plots.pypi-dependencies]
+numpy = ">=1.26,<3"
+matplotlib = ">=3.8,<4"
+
+[feature.plots.tasks]
+replay = "python -m scripts.replay"
+test-replay = "python -m unittest discover -s tests -p test_replay.py"
+
+[feature.media.dependencies]
+ffmpeg = { version = "7.*", build = "gpl_*" }
+
+[feature.media.tasks]
+render = "python -m scripts.render"
+
+[environments]
+default = { features = ["plots"] }
+media = { features = ["plots", "media"], no-default-feature = true }

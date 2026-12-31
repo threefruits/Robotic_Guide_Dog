@@ -1,0 +1,31 @@
+.pixi/
+.deps/
+build*/
+tmp/
+__pycache__/
+.ruff_cache/
+.DS_Store
+output/*
+# Track the five videos, three animations and two transition figures.
+!output/geometric/
+!output/experiments/
+output/*/*
+!output/geometric/junction.mp4
+!output/geometric/local.mp4
+!output/geometric/corridor.mp4
+!output/experiments/comfort.mp4
+!output/experiments/door.mp4
+!output/geometric/junction.gif
+!output/experiments/comfort.gif
+!output/experiments/door.gif
+!output/geometric/junction/
+output/geometric/junction/*
+!output/geometric/junction/switches.png
+!output/experiments/door/
+output/experiments/door/*
+!output/experiments/door/handoff.png
+# Keep the timing report and its source data linked from the README.
+!output/benchmark/
+!output/benchmark/README.md
+!output/benchmark/summary.csv
+!output/benchmark/calls.csv

@@ -1,0 +1,14 @@
+{
+  "alpha": [0.8, 0.8, 0.6, 0.8],
+  "beta": [109.8, 15.85],
+  "sigma": 15.06, "threshold": 12.0,
+  "leash": 1.10, "min_length": 0.54,
+  "robot_radius": 0.24, "human_radius": 0.26, "margin": 0.05, "mesh_buffer": 0.028,
+  "control_limit": [0.54, 0.42, 1.15],
+  "max_phi": 2.7, "max_force": 84.0,
+  "N": 5, "min_dt": 0.24, "max_dt": 1.10, "features": 9,
+  "Q_target": [155, 155, 4, 11, 65],
+  "Q_u": [1.7, 2.8, 0.85],
+  "S_time": 0.41, "S_force": 0.014, "S_length": 0.34, "S_delta": 0.002,
+  "lookahead": 1.52, "dx": 0.5, "dy": 0.25, "dphi": 0.39269908169872414, "lambda_goal": 0.25
+}
